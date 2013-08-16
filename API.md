@@ -11,6 +11,7 @@ Keeping this in mind, it is inspired by some **jQuery**-like principles:
  - based on a **queue** (a pipeline) that will execute all operations sequentially.
  - as **modular** as possible: each operation will be a separate module allowing to add new ones easily.
  - provide **hooks** in order to customize existing operations behaviors.
+ - be **gentle** and do not crash or throw errors when not needed.
 
 For now, only two operations are planned:
  - **shrink**: resizes the image down preserving aspect ratio.
@@ -20,24 +21,24 @@ When a size or an offset is required to execute an operation, it can be `number`
 
 Right of the bat, here is a example:
 ```javascript
-// shrink by 50% and crop from center 50% of the height
+// shrink by 50%, crop from center 50% of the height and save as `webp`
 ribs.open('in.png')
   .shrink({ width: 'x50' })
   .crop({ height: 'x50' })
-  .save('out.png');
+  .save('out.webp');
 
 // ... with short style
-ribs('in.png', 'out.png')
+ribs('in.png', 'out.webp')
   .shrink({ width: 'x50' })
   .crop({ height: 'x50' });
 
 // ... with a generic style
-ribs('in.png', 'out.png')
+ribs('in.png', 'out.webp')
   .apply('shrink', { width: 'x50' })
   .apply('crop', { height: 'x50' });
 
 // ... with a batch style
-ribs('in.png', 'out.png').apply([
+ribs('in.png', 'out.webp').apply([
   { operation: 'shrink', params: { width: 'x50' }},
   { operation: 'crop', params: { height: 'x50' }}
 ]);
@@ -45,12 +46,12 @@ ribs('in.png', 'out.png').apply([
 
 ### Formulas
 
-Formulas are used to compute dynamically a size or an offset. This can be useful to compute sizes relative to the original one or apply constraints.
-A formula is a succession of pairs of operators/operands applied to an **initial value**. By default this is the original size or offset of the image.
+Formulas are used to dynamically compute a **size** or an **offset**.
+A formula is a succession of pairs of operators / operands applied to an **initial value**. By default this value is the corresponding original value extracted from the source image.
 
 An operator is one of the following letter:
  - `-`: deducts value.
- - `x`: multiply by percentage.
+ - `x`: multiplies by percentage.
  - `a`: adds value.
  - `r`: rounds down to the nearest.
 
@@ -58,33 +59,75 @@ An operand is simply a `number`.
 
 Here are some examples of formulas:
  - `x50`: takes `50%` of the source.
- - `-50`: deduct `50` from the source.
- - `-10r50`: deduct `10` from the source and round it down to a multiple of `50`.
+ - `-50`: deduct `50px` from the source.
+ - `-10r50`: deduct `10px` from the source and round it down to a multiple of `50px`.
 
 A formula can be prefixed with a **constant value**. If so, this value will be used as the **initial value**.
-So for example, `100x50-10` will give `40`, no matter what the original size of an image is. This can be useful to apply constraint to a fixed value, let's say a screen size for example. 
+So for example, `100x50-10` will give `40`, no matter what the original size of an image is. This can be useful to apply a constraint to a fixed value, let's say a screen size for example. 
 
 ### Basic operations
 
 #### `shrink`
 
-It *shrinks* images to the given size. Following [Sencha.io Src] principles, it always preserves aspect ratio and do not upscale by default.
+It *shrinks* an image to the given size. Following [Sencha.io Src] principles, it always preserves aspect ratio and do not upscale by default (this can be modified with [hooks]).
 
-It takes the following named arguments:
+##### Arguments
+
  - `width`: Width of the image after shrink. By default this is equal to the source `width` of the image. If `height` is omitted, source aspect ratio is used to deduct `height`. It is mandatory if not `height` was specified.
  - `height`: Height of the image after shrink. By default this is equal to the source `height` of the image. If `width` is omitted, source aspect ratio is used to deduct `width`. It is mandatory if not `width` was specified.
 
+##### Example
+
+```javascript
+ribs('in.png', 'out.png').shrink({ width: 'x50' });
+```
+
 [Sencha.io Src]: http://www.sencha.com/learn/how-to-use-src-sencha-io
+[hooks]: ### Hooks
 
 #### `crop`
 
-It *crops* images to the given area. Unlike other approaches, this area is always centered around a given point, which is the center of the image by default.
+It *crops* images to the given area. Unlike other approaches, this area is always centered around a given point, which is the center of the image by default (this can be modified with [hooks]).
 
-It takes the following names arguments:
+##### Arguments
+
  - `width`: Width of the area to crop. By default this is equal to the source `width` of the image.
  - `height`: Height of the area to crop. By default this is equal to the source `height` of the image.
  - `x`: The horizontal coordinate of the center. By default this is the horizontal center of the image.
  - `y`: The vertical coordinate of the center. By default this is the vertical center of the image.
+
+##### Example
+
+```javascript
+ribs('in.png', 'out.png').crop({ width: 'x50', height: 'x30' });
+```
+
+#### Custom operations
+
+Custom operations can be created. An operation is simply a `node` module which only exports a `function` with the following signature: `operation(res, next)`. In fact if you already are familiar with [express], operations can be seen as middlewares, but for image processing.
+
+Operations are called sequentially, passing the result to the following one. The can be registered with `ribs.add(name, operation)`.
+
+##### Arguments
+
+- `res` contains raw image data that can be manipulated. Once done, the operation passes this data to the next one.
+- `next(err, res)` is a reference to the next operation in the pipeline.
+
+[express]: https://github.com/visionmedia/express
+
+##### Example
+
+```javascript
+// sets every pixel to black
+// this is pseudo code as the `res` format has not been defined yet.
+function black(res, next) {
+  for (var x = 0; x < res.width; x++) {
+    for (var y = 0; y < res.height; y++) {
+      res[x][y] = 0;
+    }
+  }
+}
+```
 
 ## Any feedback?
 
