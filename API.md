@@ -3,7 +3,7 @@ Please drop any feedback into this [issue](https://github.com/ngryman/ribs/issue
 
 ## Image manipulation
 
-This is the most low level component of **ribs**. It provides a simple way to apply a set of successive operations to images, the whole being asynchronous.
+This is the most low level component of **ribs**. It provides a simple way to apply a set of successive async operations to images.
 
 The main idea here is to mimic what developers already know, being super easy to use and providing a good level of customization.
 Keeping this in mind, it is inspired by some **jQuery**-like principles:
