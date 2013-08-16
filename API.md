@@ -6,7 +6,7 @@ Please drop any feedback into this [issue](https://github.com/ngryman/ribs/issue
 This is the most low level component of **ribs**. It provides a simple way to apply a set of successive operations to images, the whole being asynchronous.
 
 The main idea here is to mimic what developers already know, being super easy to use and providing a good level of customization.
-After some reflection, the `api` mimics some **jQuery**'s style principle:
+Keeping this in mind, it is inspired by some **jQuery**-like principles:
  - **fluent** in order to chain operations easily.
  - based on a **queue** (a pipeline) that will execute all operations sequentially.
  - be as modular as possible: each operation will be a separate module allowing to add new ones easily.
