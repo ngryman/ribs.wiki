@@ -110,7 +110,7 @@ ribs('in.png', 'out.png').crop({ width: 'x50', height: 'x30' });
 
 Provides a **constraints hook**. By default it centers the area around a given point and ensures this area is contained in the image. The signature is `hook(width, height, x, y, srcWidth, srcHeight` and can be registered with `ribs.hook('crop', 'constraints', hook)`.
 
-#### Custom operations
+### Custom operations
 
 Custom operations can be created. An operation is simply a `node` module which only exports a `function` with the following signature: `operation(res, next)`. In fact if you already are familiar with [express], operations can be seen as middlewares, but for image processing.
 
