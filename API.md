@@ -17,7 +17,7 @@ For now, only two operations are planned:
  - **shrink**: resizes the image down preserving aspect ratio.
  - **crop**: crops the image to the given area.
 
-When a size or an offset is required to execute an operation, it can be `number`, a `string` or a *formula*. I explain this more details in the **Formulas** [section](###formulas).
+When a size or an offset is required to execute an operation, it can be `number`, a `string` or a *formula* (see **Formulas** [section](#formulas)).
 
 Right of the bat, here is a example:
 ```javascript
@@ -82,12 +82,16 @@ It *shrinks* an image to the given size. Following [Sencha.io Src] principles, i
 ribs('in.png', 'out.png').shrink({ width: 'x50' });
 ```
 
+##### Hooks
+
+Provides a **constraints hook**. By default it ensures aspect ratio is preserved and prevents upscale. The signature is `hook(dstWidth, dstHeight, srcWidth, srcHeight` and can be registered with `ribs.hook('shrink', 'constraints', hook)`.
+
 [Sencha.io Src]: http://www.sencha.com/learn/how-to-use-src-sencha-io
-[hooks]: ### Hooks
+[hooks]: #hooks
 
 #### `crop`
 
-It *crops* images to the given area. Unlike other approaches, this area is always centered around a given point, which is the center of the image by default (this can be modified with [hooks]).
+It *crops* images to the given area. Unlike other approaches, this area is always centered around a given point, which is the center of the image by default. It also ensures the area is contained in the image (this can be modified with [hooks]).
 
 ##### Arguments
 
@@ -101,6 +105,10 @@ It *crops* images to the given area. Unlike other approaches, this area is alway
 ```javascript
 ribs('in.png', 'out.png').crop({ width: 'x50', height: 'x30' });
 ```
+
+##### Hooks
+
+Provides a **constraints hook**. By default it centers the area around a given point and ensures this area is contained in the image. The signature is `hook(width, height, x, y, srcWidth, srcHeight` and can be registered with `ribs.hook('crop', 'constraints', hook)`.
 
 #### Custom operations
 
@@ -128,6 +136,19 @@ function black(res, next) {
   }
 }
 ```
+
+### Hooks
+
+**Hooks** provides a way to customize some crucial part of an operation, without re-implementing it. For example, each operation applies constraints to given arguments by default. This typically can be customized via a **constraints hook**:
+```javascript
+// dumb hook that just divide everything by two by 2
+ribs.hook('shrink', 'constraints', function(dstWidth, dstHeight, srcWidth, srcHeight) {
+  dstWidth = Math.floor(srcWidth / 2);
+  dstHeight = Math.floor(srcHeight / 2);
+});
+```
+
+The number of hooks available and their signature vary for each operation. The operation itself should document about hooks it provides, and how to implement them.
 
 ## Any feedback?
 
