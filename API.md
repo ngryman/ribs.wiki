@@ -117,7 +117,7 @@ Operations are called sequentially, passing the result to the following one. The
 
 ##### Arguments
 
-- `res` contains raw image data that can be manipulated. Once done, the operation passes this data to the next one.
+- `image` reprensents the image to be manipulated, exposing raw pixels. Once the dirty stuff done, it passes it to the next operation.
 - `next(err, res)` is a reference to the next operation in the pipeline.
 
 [express]: https://github.com/visionmedia/express
