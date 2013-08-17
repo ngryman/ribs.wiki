@@ -69,12 +69,12 @@ So for example, `100x50-10` will give `40`, no matter what the original size of 
 
 #### `shrink`
 
-It *shrinks* an image to the given size. Following [Sencha.io Src] principles, it always preserves aspect ratio and do not upscale by default (this can be modified with [hooks]).
+It *shrinks* an image to the given size. Following [Sencha.io Src] principles, it always preserves aspect ratio and do not upscale by default (this can be modified with [hooks](#hooks)).
 
 ##### Arguments
 
- - `width`: Width of the image after shrink. By default this is equal to the source `width` of the image. If `height` is omitted, source aspect ratio is used to deduct `height`. It is mandatory if not `height` was specified.
- - `height`: Height of the image after shrink. By default this is equal to the source `height` of the image. If `width` is omitted, source aspect ratio is used to deduct `width`. It is mandatory if not `width` was specified.
+ - `width`: Width of the image after shrink. By default this is equal to the source `width` of the image. If `height` is omitted, source aspect ratio is used to deduct `height`.
+ - `height`: Height of the image after shrink. By default this is equal to the source `height` of the image. If `width` is omitted, source aspect ratio is used to deduct `width`.
 
 ##### Example
 
@@ -87,11 +87,10 @@ ribs('in.png', 'out.png').shrink({ width: 'x50' });
 Provides a **constraints hook**. By default it ensures aspect ratio is preserved and prevents upscale. The signature is `hook(dstWidth, dstHeight, srcWidth, srcHeight` and can be registered with `ribs.hook('shrink', 'constraints', hook)`.
 
 [Sencha.io Src]: http://www.sencha.com/learn/how-to-use-src-sencha-io
-[hooks]: #hooks
 
 #### `crop`
 
-It *crops* images to the given area. Unlike other approaches, this area is always centered around a given point, which is the center of the image by default. It also ensures the area is contained in the image (this can be modified with [hooks]).
+It *crops* images to the given area. Unlike other approaches, this area is always centered around a given point, which is the center of the image by default. It also ensures the area is contained in the image (this can be modified with [hooks](#hooks)).
 
 ##### Arguments
 
@@ -114,7 +113,7 @@ Provides a **constraints hook**. By default it centers the area around a given p
 
 Custom operations can be created. An operation is simply a `node` module which only exports a `function` with the following signature: `operation(res, next)`. In fact if you already are familiar with [express], operations can be seen as middlewares, but for image processing.
 
-Operations are called sequentially, passing the result to the following one. The can be registered with `ribs.add(name, operation)`.
+Operations are called sequentially, passing the result to the following one. They can be registered with `ribs.add(name, operation)`.
 
 ##### Arguments
 
@@ -127,8 +126,8 @@ Operations are called sequentially, passing the result to the following one. The
 
 ```javascript
 // sets every pixel to black
-// this is pseudo code as the `res` format has not been defined yet.
 function black(res, next) {
+  // this is pseudo code as the `res` format has not been defined yet
   for (var x = 0; x < res.width; x++) {
     for (var y = 0; y < res.height; y++) {
       res[x][y] = 0;
@@ -141,7 +140,7 @@ function black(res, next) {
 
 **Hooks** provides a way to customize some crucial part of an operation, without re-implementing it. For example, each operation applies constraints to given arguments by default. This typically can be customized via a **constraints hook**:
 ```javascript
-// dumb hook that just divide everything by two by 2
+// dumb hook that just divide everything by 2
 ribs.hook('shrink', 'constraints', function(dstWidth, dstHeight, srcWidth, srcHeight) {
   dstWidth = Math.floor(srcWidth / 2);
   dstHeight = Math.floor(srcHeight / 2);
