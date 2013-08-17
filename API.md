@@ -153,3 +153,5 @@ The number of hooks available and their signature vary for each operation. The o
 
 Drop it in [here](https://github.com/ngryman/ribs/issues/2).
 Thanks!
+
+[![githalytics.com alpha](https://cruel-carlota.pagodabox.com/17d3c58133e112d7c2bc8bb0628f9a5c "githalytics.com")](http://githalytics.com/ngryman/ribs)
