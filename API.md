@@ -111,7 +111,7 @@ Provides a **constraints hook**. By default it centers the area around a given p
 
 ### Custom operations
 
-Custom operations can be created. An operation is simply a `node` module which only exports a `function` with the following signature: `operation(res, next)`. In fact if you already are familiar with [express], operations can be seen as middlewares, but for image processing.
+Custom operations can be created. An operation is simply a `node` module which only exports a `function` with the following signature: `operation(image, next)`. In fact if you already are familiar with [express], operations can be seen as middlewares, but for image processing.
 
 Operations are called sequentially, passing the result to the following one. They can be registered with `ribs.add(name, operation)`.
 
@@ -126,13 +126,13 @@ Operations are called sequentially, passing the result to the following one. The
 
 ```javascript
 // sets every pixel to black
-function black(res, next) {
-  // this is pseudo code as the `res` format has not been defined yet
-  for (var x = 0; x < res.width; x++) {
-    for (var y = 0; y < res.height; y++) {
-      res[x][y] = 0;
-    }
-  }
+function black(image, next) {
+  // /!\ this is pseudo code as the `image` format has not been defined yet
+
+  // maps over each pixel of the image and set them to black
+  image.map(function(pixel) {
+    return 0;
+  });
 }
 ```
 
