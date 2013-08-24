@@ -9,6 +9,10 @@
 - A list of `binding.gyp` files: https://github.com/TooTallNate/node-gyp/wiki/%22binding.gyp%22-files-out-in-the-wild.
 - My issue to `node-canvas` to explain how to configure `msvs` flags: https://github.com/LearnBoost/node-canvas/issues/322.
 
+## `v8` & `node`
+
+- Handles: http://create.tpsitulsa.com/wiki/V8/Handles.
+
 ## Debug & benchmark
 
 - Tracing memory leaks in `node`: https://hacks.mozilla.org/2012/11/tracking-down-memory-leaks-in-node-js-a-node-js-holiday-season/
