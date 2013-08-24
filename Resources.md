@@ -1,0 +1,1 @@
+Some Leptonica tutorials: http://www.gregbugaj.com/?tag=leptonica
