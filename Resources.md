@@ -1,1 +1,10 @@
-Some Leptonica tutorials: http://www.gregbugaj.com/?tag=leptonica
+- Some Leptonica tutorials: http://www.gregbugaj.com/?tag=leptonica.
+- Introduction to Node.js Addon development: http://kkaefer.github.io/node-cpp-modules/.
+- An example of `libuv` `fs` features: http://gitorious.org/qtconcurrent/qtconcurrent2/commit/2eb05cec03daa8e472470af2f591ba61bd386a74?format=diff.
+
+## `node-gyp`
+
+- All `msvs` configurable flags: https://code.google.com/p/gyp/source/browse/trunk/pylib/gyp/MSVSSettings.py?r=904#451.
+- How to ovveride default flags: https://github.com/TooTallNate/node-gyp/issues/26.
+- A list of `binding.gyp` files: https://github.com/TooTallNate/node-gyp/wiki/%22binding.gyp%22-files-out-in-the-wild.
+- My issue to `node-canvas` to explain how to configure `msvs` flags: https://github.com/LearnBoost/node-canvas/issues/322.
