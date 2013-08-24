@@ -1,6 +1,7 @@
 - Some Leptonica tutorials: http://www.gregbugaj.com/?tag=leptonica.
 - Introduction to Node.js Addon development: http://kkaefer.github.io/node-cpp-modules/.
 - An example of `libuv` `fs` features: http://gitorious.org/qtconcurrent/qtconcurrent2/commit/2eb05cec03daa8e472470af2f591ba61bd386a74?format=diff.
+- Compat linux deps for windows: https://github.com/msysgit/git/blob/master/compat.
 
 ## `node-gyp`
 
