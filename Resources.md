@@ -8,3 +8,7 @@
 - How to ovveride default flags: https://github.com/TooTallNate/node-gyp/issues/26.
 - A list of `binding.gyp` files: https://github.com/TooTallNate/node-gyp/wiki/%22binding.gyp%22-files-out-in-the-wild.
 - My issue to `node-canvas` to explain how to configure `msvs` flags: https://github.com/LearnBoost/node-canvas/issues/322.
+
+## Debug & benchmark
+
+- Tracing memory leaks in `node`: https://hacks.mozilla.org/2012/11/tracking-down-memory-leaks-in-node-js-a-node-js-holiday-season/
