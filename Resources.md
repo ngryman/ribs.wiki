@@ -14,6 +14,11 @@
 
 - Handles: http://create.tpsitulsa.com/wiki/V8/Handles.
 
+## Memory allocation
+
+- Speed mutli-thread allocator: http://goog-perftools.sourceforge.net/doc/tcmalloc.html.
+- Obstacks: http://gcc.gnu.org/onlinedocs/libiberty/Obstacks.html
+
 ## Debug & benchmark
 
 - Tracing memory leaks in `node`: https://hacks.mozilla.org/2012/11/tracking-down-memory-leaks-in-node-js-a-node-js-holiday-season/
