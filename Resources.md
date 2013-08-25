@@ -13,6 +13,7 @@
 ## `v8` & `node`
 
 - Handles: http://create.tpsitulsa.com/wiki/V8/Handles.
+- Overview: http://kkaefer.github.io/node-cpp-modules.
 
 ## Memory allocation
 
