@@ -18,7 +18,8 @@
 ## Memory allocation
 
 - Speed mutli-thread allocator: http://goog-perftools.sourceforge.net/doc/tcmalloc.html.
-- Obstacks: http://gcc.gnu.org/onlinedocs/libiberty/Obstacks.html
+- Obstacks: http://gcc.gnu.org/onlinedocs/libiberty/Obstacks.html.
+- Aligned memory: http://stackoverflow.com/questions/6563120/what-does-posix-memalign-memalign-do
 
 ## Debug & benchmark
 
