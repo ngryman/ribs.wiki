@@ -84,7 +84,7 @@ ribs('in.png', 'out.png').shrink({ width: 'x50' });
 
 ##### Hooks
 
-Provides a **constraints hook**. By default it ensures aspect ratio is preserved and prevents upscale. The signature is `hook(dstWidth, dstHeight, srcWidth, srcHeight` and can be registered with `ribs.hook('shrink', 'constraints', hook)`.
+Provides a **constraints hook**. By default it ensures aspect ratio is preserved and prevents upscale. The signature is `hook(dstWidth, dstHeight, srcWidth, srcHeight)` and can be registered with `ribs.hook('shrink', 'constraints', hook)`.
 
 [Sencha.io Src]: http://www.sencha.com/learn/how-to-use-src-sencha-io
 
@@ -111,12 +111,13 @@ Provides a **constraints hook**. By default it centers the area around a given p
 
 ### Custom operations
 
-Custom operations can be created. An operation is simply a `node` module which only exports a `function` with the following signature: `operation(image, next)`. In fact if you already are familiar with [express], operations can be seen as middlewares, but for image processing.
+Custom operations can be created. An operation is simply a `node` module which only exports a `function` with the following signature: `operation(params, image, next)`. In fact if you already are familiar with [express], operations can be seen as middlewares, but for image processing.
 
 Operations are called sequentially, passing the result to the following one. They can be registered with `ribs.add(name, operation)`.
 
 ##### Arguments
 
+- `params` exposes the parameters of the operation.
 - `image` reprensents the image to be manipulated, exposing raw pixels. Once the dirty stuff done, it passes it to the next operation.
 - `next(err, image)` is a reference to the next operation in the pipeline.
 
