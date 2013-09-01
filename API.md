@@ -25,23 +25,25 @@ Right of the bat, here is a example:
 ribs.open('in.png')
   .shrink({ width: 'x50' })
   .crop({ height: 'x50' })
-  .save('out.webp');
+  .save('out.webp', callback);
 
 // ... with short style
 ribs('in.png', 'out.webp')
   .shrink({ width: 'x50' })
-  .crop({ height: 'x50' });
+  .crop({ height: 'x50' })
+  .done(callback);
 
 // ... with a generic style
 ribs('in.png', 'out.webp')
-  .apply('shrink', { width: 'x50' })
-  .apply('crop', { height: 'x50' });
+  .use('shrink', { width: 'x50' })
+  .use('crop', { height: 'x50' })
+  .done(callback);
 
-// ... with a batch style
-ribs('in.png', 'out.webp').apply([
+// ... with a bulk style
+ribs('in.png', 'out.webp').use([
   { operation: 'shrink', params: { width: 'x50' }},
   { operation: 'crop', params: { height: 'x50' }}
-]);
+], callback);
 ```
 
 ### Formulas
