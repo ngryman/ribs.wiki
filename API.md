@@ -14,7 +14,7 @@ Keeping this in mind, it is inspired by some **jQuery**-like principles:
  - be **gentle** and do not crash or throw errors when not needed.
 
 For now, only two operations are planned:
- - **resize**: resizes the image down preserving aspect ratio.
+ - **resize**: resizes the image preserving aspect ratio.
  - **crop**: crops the image to the given area.
 
 When a size or an offset is required to execute an operation, it can be `number`, a `string` or a *formula* (see **Formulas** [section](#formulas)).
