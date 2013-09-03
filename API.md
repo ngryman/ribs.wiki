@@ -14,7 +14,7 @@ Keeping this in mind, it is inspired by some **jQuery**-like principles:
  - be **gentle** and do not crash or throw errors when not needed.
 
 For now, only two operations are planned:
- - **shrink**: resizes the image down preserving aspect ratio.
+ - **resize**: resizes the image down preserving aspect ratio.
  - **crop**: crops the image to the given area.
 
 When a size or an offset is required to execute an operation, it can be `number`, a `string` or a *formula* (see **Formulas** [section](#formulas)).
@@ -23,25 +23,25 @@ Right of the bat, here is a example:
 ```javascript
 // shrink by 50%, crop from center 50% of the height and save as `webp`
 ribs.open('in.png')
-  .shrink({ width: 'x50' })
+  .resize({ width: 'x50' })
   .crop({ height: 'x50' })
   .save('out.webp', callback);
 
 // ... with short style
 ribs('in.png', 'out.webp')
-  .shrink({ width: 'x50' })
+  .resize({ width: 'x50' })
   .crop({ height: 'x50' })
   .done(callback);
 
 // ... with a generic style
 ribs('in.png', 'out.webp')
-  .use('shrink', { width: 'x50' })
+  .use('resize', { width: 'x50' })
   .use('crop', { height: 'x50' })
   .done(callback);
 
 // ... with a bulk style
 ribs('in.png', 'out.webp').use([
-  { operation: 'shrink', params: { width: 'x50' }},
+  { operation: 'resize', params: { width: 'x50' }},
   { operation: 'crop', params: { height: 'x50' }}
 ], callback);
 ```
@@ -69,7 +69,7 @@ So for example, `100x50-10` will give `40`, no matter what the original size of 
 
 ### Basic operations
 
-#### `shrink`
+#### `resize`
 
 It *shrinks* an image to the given size. Following [Sencha.io Src] principles, it always preserves aspect ratio and do not upscale by default (this can be modified with [hooks](#hooks)).
 
@@ -81,12 +81,12 @@ It *shrinks* an image to the given size. Following [Sencha.io Src] principles, i
 ##### Example
 
 ```javascript
-ribs('in.png', 'out.png').shrink({ width: 'x50' });
+ribs('in.png', 'out.png').resize({ width: 'x50' });
 ```
 
 ##### Hooks
 
-Provides a **constraints hook**. By default it ensures aspect ratio is preserved and prevents upscale. The signature is `hook(dstWidth, dstHeight, srcWidth, srcHeight)` and can be registered with `ribs.hook('shrink', 'constraints', hook)`.
+Provides a **constraints hook**. By default it ensures aspect ratio is preserved and prevents upscale. The signature is `hook(dstWidth, dstHeight, srcWidth, srcHeight)` and can be registered with `ribs.hook('resize', 'constraints', hook)`.
 
 [Sencha.io Src]: http://www.sencha.com/learn/how-to-use-src-sencha-io
 
@@ -144,7 +144,7 @@ function black(image, next) {
 **Hooks** provides a way to customize some crucial part of an operation, without re-implementing it. For example, each operation applies constraints to given arguments by default. This typically can be customized via a **constraints hook**:
 ```javascript
 // dumb hook that just divide everything by 2
-ribs.hook('shrink', 'constraints', function(dstWidth, dstHeight, srcWidth, srcHeight) {
+ribs.hook('resize', 'constraints', function(dstWidth, dstHeight, srcWidth, srcHeight) {
   dstWidth = Math.floor(srcWidth / 2);
   dstHeight = Math.floor(srcHeight / 2);
 });
