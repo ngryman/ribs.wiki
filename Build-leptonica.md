@@ -30,3 +30,5 @@ curl -o issue_292.diff https://codereview.chromium.org/download/issue14887003_1_
 # apply it (sudo)
 patch pylib/gyp/xcode_emulation.py issue_292.diff
 ```
+
+Source: https://github.com/joyent/node/issues/3681
