@@ -145,8 +145,10 @@ function black(image, next) {
 ```javascript
 // dumb hook that just divide everything by 2
 ribs.hook('resize', 'constraints', function(dstWidth, dstHeight, srcWidth, srcHeight) {
-  dstWidth = Math.floor(srcWidth / 2);
-  dstHeight = Math.floor(srcHeight / 2);
+  return {
+    width: Math.floor(srcWidth / 2);
+    height: Math.floor(srcHeight / 2);
+  };
 });
 ```
 
