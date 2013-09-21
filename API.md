@@ -25,25 +25,45 @@ Right of the bat, here is a example:
 ribs.open('in.png')
   .resize({ width: 'x50' })
   .crop({ height: 'x50' })
-  .save('out.webp', callback);
+  .save('out.webp')
+  .done(callback);
 
 // ... with short style
-ribs('in.png', 'out.webp')
+ribs('in.png')
   .resize({ width: 'x50' })
   .crop({ height: 'x50' })
+  .save('out.webp')
   .done(callback);
 
 // ... with a generic style
-ribs('in.png', 'out.webp')
+ribs
+  .use('open', 'in.png')
   .use('resize', { width: 'x50' })
   .use('crop', { height: 'x50' })
+  .use('save', 'out.webp')
   .done(callback);
 
 // ... with a bulk style
 ribs('in.png', 'out.webp').use([
+  { operation: 'open', params: 'in.png'},
   { operation: 'resize', params: { width: 'x50' }},
-  { operation: 'crop', params: { height: 'x50' }}
+  { operation: 'crop', params: { height: 'x50' }},
+  { operation: 'save', params: 'out.webp'}
 ], callback);
+```
+
+In future versions, the `save` operation will have some handy shorthands:
+```javascript
+// short style
+ribs('in.png', 'out.webp')
+  .resize({ width: 'x50' })
+  .crop({ height: 'x50' });
+
+// ... implicitly calling `done`
+ribs.open('in.png')
+  .resize({ width: 'x50' })
+  .crop({ height: 'x50' })
+  .save('out.webp', callback);
 ```
 
 ### Formulas
