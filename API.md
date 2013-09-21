@@ -44,7 +44,7 @@ ribs
   .done(callback);
 
 // ... with a bulk style
-ribs('in.png', 'out.webp').use([
+ribs.use([
   { operation: 'open', params: 'in.png'},
   { operation: 'resize', params: { width: 'x50' }},
   { operation: 'crop', params: { height: 'x50' }},
@@ -64,6 +64,12 @@ ribs.open('in.png')
   .resize({ width: 'x50' })
   .crop({ height: 'x50' })
   .save('out.webp', callback);
+
+// ... compact bulk version
+ribs('in.png', 'out.webp', [
+  { operation: 'resize', params: { width: 'x50' }},
+  { operation: 'crop', params: { height: 'x50' }},
+], callback);
 ```
 
 ### Formulas
