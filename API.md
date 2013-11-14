@@ -19,7 +19,7 @@ For now, only two operations are planned:
 
 When a size or an offset is required to execute an operation, it can be `number`, a `string` or a *formula* (see **Formulas** [section](#formulas)).
 
-Right of the bat, here is a example:
+Right of the bat, here is an example:
 ```javascript
 // shrink by 50%, crop from center 50% of the height and save as `webp`
 ribs.open('in.png')
