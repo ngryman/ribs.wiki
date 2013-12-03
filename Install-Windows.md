@@ -1,6 +1,5 @@
-- Python 2.7.3: http://www.python.org/download/releases/2.7.3/#download
+- Python 2.7.6: http://www.python.org/download/releases/2.7.6/#download, `node-gyp` does not support `python >= 3.0.0`.
 - Visual Studio 2012 Express: http://go.microsoft.com/?linkid=9816758
-- Cairo library: http://ftp.gnome.org/pub/gnome/binaries/win64/gtk+/2.22
 
 ## References
 
