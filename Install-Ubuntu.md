@@ -26,5 +26,5 @@ You will also need `grunt` is not already installed: `npm install -g grunt-cli`.
 sudo apt-get install curl build-essential libopencv-dev &&
 git clone https://github.com/ngryman/ribs.git &&
 cd ribs &&
-npm install -g grunt-cli && npm install.
+npm install -g grunt-cli && npm install
 ```
