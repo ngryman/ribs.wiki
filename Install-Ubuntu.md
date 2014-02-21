@@ -3,8 +3,8 @@
 Install a recent version of `node`. For now I have not tested any compatibility with older versions.
 For this matter, I personnally like using [nvm] which allow to easy switch between different version of `node`.
 
-To install it: `wget -qO- https://raw.github.com/creationix/nvm/master/install.sh | sh`.
-`nvm` depends on `curl`, so you will need it: `sudo apt-get install curl`.
+To install it: `wget -qO- https://raw.github.com/creationix/nvm/master/install.sh | sh`.<br>
+`nvm` depends on `curl`, so you will need it: `sudo apt-get install curl`.<br>
 Install a recent version of `node` and use it: `nvm install v0.10`.
 
 ## Compilation
