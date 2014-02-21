@@ -1,6 +1,6 @@
-## Node
-
 [TL;DR](#tldr)
+
+## Node
 
 Install a recent version of `node`. For now I have not tested any compatibility with older versions.
 For this matter, I personnally like using [nvm] which allow to easy switch between different version of `node`.
