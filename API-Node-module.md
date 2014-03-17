@@ -1,8 +1,6 @@
 This is the first proposition of **ribs**'s `api`.
 Please drop any feedback into this [issue](https://github.com/ngryman/ribs/issues/2).
 
-## Image manipulation
-
 This is the most low level component of **ribs**. It provides a simple way to apply a set of successive async operations to images.
 
 The main idea here is to mimic what developers already know, being super easy to use and providing a good level of customization.
