@@ -116,7 +116,7 @@ OPERATION_PROCESS(Resize, {
 
 #### `OPERATION_VALUE(name, stub)`
 
-Returns the produces JavaScript value, typically a reference to the image that has been processed. This is necessary because `v8` is not thread safe. So this is here where you fetch and return you JavaScript object.
+Returns the produced JavaScript value, typically a reference to the image that has been processed. This is necessary because `v8` is not thread safe. So this is here that return you object back to the JavaScript part.
 
 ##### Arguments
 
