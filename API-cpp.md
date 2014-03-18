@@ -18,7 +18,7 @@ The role of the `Image` class is to:
  - Bridge `c++` to JavaScript via `v8`.
  - Add an abstraction layer in order to avoid depending on **OpenCV** code in the JavaScript part.
 
-It holds image's metadata and pixels data by indirectly exposing a `cv::Mat` object. `cv::Mat` is the equivalent in **OpenCV**.
+It holds image's metadata and pixels data by indirectly exposing a `cv::Mat` object. `cv::Mat` is the equivalent in **OpenCV**. Pixels are directly accessible in JavaScript with the `[]` operator.
 
 It also exposes native operations via its methods.
 
