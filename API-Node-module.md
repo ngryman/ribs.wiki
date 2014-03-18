@@ -89,7 +89,8 @@ So for example, `100x50-10` will give `40`, no matter what the original size of 
 
 #### `resize`
 
-It *shrinks* an image to the given size. It always preserves aspect ratio and do not upscale by default (this can be modified with [hooks](#hooks)).
+It *shrinks* an image to the given size. It always preserves aspect ratio and do not upscale by default.
+This default behavior can be modified with [hooks](#hooks).
 
 ##### Arguments
 
@@ -106,25 +107,29 @@ ribs('in.png', 'out.png').resize({ width: '100', height: -10 });
 
 ##### Hooks
 
-`resize` comes with a default **constraints hook**. It ensures aspect ratio is preserved and prevents upscale. The signature is `hook(dstWidth, dstHeight, srcWidth, srcHeight)` and can be registered with `ribs.hook('resize', 'constraints', hook)`. See #hooks.
-
-[Sencha.io Src]: http://www.sencha.com/learn/how-to-use-src-sencha-io
+`resize` comes with a default **constraints hook**. It ensures aspect ratio is preserved and prevents upscale. The signature is `hook(dstWidth, dstHeight, srcWidth, srcHeight)` and can be registered with `ribs.hook('resize', 'constraints', hook)`.
 
 #### `crop`
 
-It *crops* images to the given area. Unlike other approaches, this area is always centered around a given point, which is the center of the image by default. It also ensures the area is contained in the image (this can be modified with [hooks](#hooks)).
+It *crops* images to the given area. It also ensures the area is contained in the image.
+By default this area is centered around the center of the image (the anchor). You can specify a predefined anchor with the `anchor` parameter, or directly coordinates with `x` and `y` parameters. You can also alter the crop direction with the `gravity` parameter.
+This default behavior can be modified with [hooks](#hooks).
 
 ##### Arguments
 
  - `width`: Width of the area to crop. By default this is equal to the source `width` of the image.
  - `height`: Height of the area to crop. By default this is equal to the source `height` of the image.
- - `x`: The horizontal coordinate of the center. By default this is the horizontal center of the image.
- - `y`: The vertical coordinate of the center. By default this is the vertical center of the image.
+ - `x`: The horizontal coordinate of the anchor. By default this is the horizontal center of the image.
+ - `y`: The vertical coordinate of the anchor. By default this is the vertical center of the image.
+ - `anchor`: Predefined anchor. By default this is `center`.
+ - `gravity`: Direction of the crop. By default this is `center`.
 
 ##### Example
 
 ```javascript
 ribs('in.png', 'out.png').crop({ width: 'x50', height: 'x30' });
+ribs('in.png', 'out.png').crop({ width: 'x50', height: 'x50', anchor: 'tl' });
+ribs('in.png', 'out.png').crop({ width: 'x50', height: 'x50', x: 'x33', y: 'x33', gravity: 'tl' });
 ```
 
 ##### Hooks
