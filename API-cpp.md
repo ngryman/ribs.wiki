@@ -90,6 +90,8 @@ OPERATION_PREPARE(Resize, {
 
 Code to be executed when the operation runs. It is a private method of your class and is typically called in the source file of an operation.
 
+Note that you can't interact with `v8` in this method as it is not thread safe.
+
 ##### Arguments
 
  - `name`: The name of the operation. It should be capitalized.
@@ -112,6 +114,26 @@ OPERATION_PROCESS(Resize, {
 })
 ```
 
+#### `OPERATION_VALUE(name, stub)`
+
+Returns the produces JavaScript value, typically a reference to the image that has been processed. This is necessary because `v8` is not thread safe. So this is here where you fetch and return you JavaScript object.
+
+##### Arguments
+
+ - `name`: The name of the operation. It should be capitalized.
+ - `stub`: The code.
+
+##### Example
+
+This returns an JavaScript reference to the processed image:
+
+```cpp
+OPERATION_VALUE(Resize, {
+  image->Sync(imageHandle);
+  return NanPersistentToLocal(imageHandle);
+})
+
+```
 #### `OPERATION_CLEANUP(name, stub)`
 
 Code to be executed when the operation has run. It is a private method of your class and is typically called in the source file of an operation.
@@ -130,4 +152,3 @@ OPERATION_CLEANUP(Resize, {
   if (!imageHandle.IsEmpty()) NanDisposePersistent(imageHandle);
 })
 ```
-
