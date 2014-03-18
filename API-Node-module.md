@@ -191,6 +191,44 @@ ribs.hook('resize', 'constraints', function(dstWidth, dstHeight, srcWidth, srcHe
 
 The number of hooks available and their signature vary for each operation. The operation itself should document about hooks it provides, and how to implement them.
 
+## Low level objects
+
+Behind the scene, **ribs** instantiates and returns a `Pipeline` that manipulate an instance of `Image`.
+
+### `Pipeline`
+
+`ribs()` and `ribs#open` both return an instance of `Pipeline`. So every other method you call after that are `Pipeline`'s methods.
+
+`Pipeline` is a core object that handle operations and hooks registration and invocation. It also off emit useful events to plug additional code to the process.
+
+#### `start` event
+
+It is emitted right before the first operation is invoked.
+
+```javascript
+var p = ribs(src, dst);
+p.on('start', function() {
+  console.log('start processing: ' + src);
+});
+```
+
+#### `end` event
+
+It is emitted right after the last operation is invoked.
+
+```javascript
+var p = ribs(src, dst);
+p.on('end', function(err, image) {
+  if (err)
+    return console.error('processing failed: ' + err.message);
+
+  console.log('end processing: ', src, ' → ', dst);
+  console.log('  - width:  ', image.width);
+  console.log('  - height: ', image.height);
+  console.log('  - pixels: ', image.length / image.channels);
+});
+```
+
 ## Any feedback?
 
 Drop it in [here](https://github.com/ngryman/ribs/issues/2).
