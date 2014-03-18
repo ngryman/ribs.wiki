@@ -50,20 +50,14 @@ ribs.use([
 ], callback);
 ```
 
-In future versions, the `save` operation will have some handy shorthands:
+More compact invocation also exist:
 ```javascript
-// short style
-ribs('in.png', 'out.webp')
+// compact style
+ribs('in.png', 'out.webp', callback)
   .resize({ width: 'x50' })
   .crop({ height: 'x50' });
 
-// ... implicitly calling `done`
-ribs.open('in.png')
-  .resize({ width: 'x50' })
-  .crop({ height: 'x50' })
-  .save('out.webp', callback);
-
-// ... compact bulk version
+// ... with a bulk style
 ribs('in.png', 'out.webp', [
   { operation: 'resize', params: { width: 'x50' }},
   { operation: 'crop', params: { height: 'x50' }},
