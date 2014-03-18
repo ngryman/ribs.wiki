@@ -14,7 +14,7 @@ The native part holds image data and implement core operations. It uses [OpenCV]
 
 The role of the `Image` class is to:
 
- - Be the front-end of the native part by being the only `c++` binding, and thus minimize its surface.
+ - Be the front-end of the native part by being the only `c++` binding, and thus minimize bindings surface.
  - Bridge `c++` to JavaScript via `v8`.
  - Add an abstraction layer in order to avoid depending on **OpenCV** code in the JavaScript part.
 
