@@ -238,7 +238,7 @@ It is emitted right after the last operation is invoked, only if the whole proce
 
 ```javascript
 var p = ribs(src, dst);
-p.on('sucess', function(image) {
+p.on('success', function(image) {
   var delta = ((Date.now() - p.now) / 1000).toFixed(2);
 
   console.log('end processing: ', src, ' → ', dst, ', in ', delta, ' seconds');
@@ -259,7 +259,7 @@ p.on('error', function(error) {
 });
 ```
 
-### `operation:before` event
+#### `operation:before` event
 
 It is emitted right before an operation is invoked.
 
@@ -270,15 +270,41 @@ p.on('operation:before', function(name, params) {
 });
 ```
 
-### `operation:after` event
+#### `operation:after` event
 
 It is emitted right before an operation is invoked.
 
 ```javascript
 var p = ribs(src, dst);
 p.on('operation:after', function(name, finalParams) {
-  // finalParams contained initial params eventually modified by hooks
+  // finalParams contains initial params eventually modified by hooks
   console.log('run ', name, ': ', finalParams);
+});
+```
+
+### `Image`
+
+`Image` is the most important object of **ribs**. It holds image's metadata and pixels data. Every operation manipulates an `Image` and passes it to the next operation in the queue. Only the `open` operation creates a new instance of `Image`, other operation just reference it. In other words, it's always the same instance that is manipulated.
+
+It is a native object, acting as a low level front-end for native operation. Every bundled operation is implemented natively and exposed throw an `Image` method.
+
+So basically if you want to process images your way without `ribs` and `Pipeline` flavors, you can:
+
+```javascript
+// welcome to the callback hell ;)
+// note: promises will be supported when they will be available natively in node
+fs.readFile(src, function(err, data) {
+  Image.decode(data, function(err, image) {
+    image.resize(200, 200, function(err) {
+      image.crop(100, 100, 50, 50, function(err) {
+        image.encode(dst, 100, function() {
+          fs.writeFile(dst, function(err, data) {
+            console.log('yay!');
+          });
+        });
+      });
+    });
+  });
 });
 ```
 
