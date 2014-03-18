@@ -209,12 +209,13 @@ It is emitted right before the first operation is invoked.
 var p = ribs(src, dst);
 p.on('start', function() {
   console.log('start processing: ' + src);
+  p.now = Date.now();
 });
 ```
 
 #### `end` event
 
-It is emitted right after the last operation is invoked.
+It is always emitted right after the last operation is invoked.
 
 ```javascript
 var p = ribs(src, dst);
@@ -222,10 +223,59 @@ p.on('end', function(err, image) {
   if (err)
     return console.error('processing failed: ' + err.message);
 
+  var delta = ((Date.now() - p.now) / 1000).toFixed(2);
+
+  console.log('end processing: ', src, ' → ', dst, ', in ', delta, ' seconds');
+  console.log('  - width:  ', image.width);
+  console.log('  - height: ', image.height);
+  console.log('  - pixels: ', image.length / image.channels);
+});
+```
+
+### `success` event
+
+It is emitted right after the last operation is invoked, only if the whole process was a success.
+
+```javascript
+var p = ribs(src, dst);
+p.on('sucess', function(image) {
   console.log('end processing: ', src, ' → ', dst);
   console.log('  - width:  ', image.width);
   console.log('  - height: ', image.height);
   console.log('  - pixels: ', image.length / image.channels);
+});
+```
+
+### `error` event
+
+It is emitted directly after an error occurred.
+
+```javascript
+var p = ribs(src, dst);
+p.on('error', function(error) {
+  console.error('processing failed: ' + err.message);
+});
+```
+
+### `operation:before` event
+
+It is emitted right before an operation is invoked.
+
+```javascript
+var p = ribs(src, dst);
+p.on('operation:before', function(name, params) {
+  console.log('run ', name, ': ', params);
+});
+```
+
+### `operation:after` event
+
+It is emitted right before an operation is invoked.
+
+```javascript
+var p = ribs(src, dst);
+p.on('operation:after', function(name, params) {
+  console.log('run ', name, ': ', params);
 });
 ```
 
