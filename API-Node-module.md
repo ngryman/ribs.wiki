@@ -232,21 +232,23 @@ p.on('end', function(err, image) {
 });
 ```
 
-### `success` event
+#### `success` event
 
 It is emitted right after the last operation is invoked, only if the whole process was a success.
 
 ```javascript
 var p = ribs(src, dst);
 p.on('sucess', function(image) {
-  console.log('end processing: ', src, ' → ', dst);
+  var delta = ((Date.now() - p.now) / 1000).toFixed(2);
+
+  console.log('end processing: ', src, ' → ', dst, ', in ', delta, ' seconds');
   console.log('  - width:  ', image.width);
   console.log('  - height: ', image.height);
   console.log('  - pixels: ', image.length / image.channels);
 });
 ```
 
-### `error` event
+#### `error` event
 
 It is emitted directly after an error occurred.
 
@@ -274,8 +276,9 @@ It is emitted right before an operation is invoked.
 
 ```javascript
 var p = ribs(src, dst);
-p.on('operation:after', function(name, params) {
-  console.log('run ', name, ': ', params);
+p.on('operation:after', function(name, finalParams) {
+  // finalParams contained initial params eventually modified by hooks
+  console.log('run ', name, ': ', finalParams);
 });
 ```
 
