@@ -142,6 +142,8 @@ Custom operations can be created. An operation is simply a `node` module which o
 
 Operations are called sequentially, passing the result to the following one. They can be registered with `ribs.add(name, operation)`.
 
+They are invoked with `this` defined to the current pipeline instance. This allows to access common stuff such as hooks.
+
 ##### Arguments
 
 - `params` exposes the parameters of the operation.
@@ -153,13 +155,23 @@ Operations are called sequentially, passing the result to the following one. The
 ##### Example
 
 ```javascript
-// sets every pixel to black
-function black(image, next) {
-  // /!\ this is pseudo code as the `image` format has not been defined yet
-
+// alter opacity of an image
+function opacify(params, image, next) {
   // maps over each pixel of the image and set them to black
-  image.map(function(pixel) {
-    return 0;
+  image.map(function(color, i) {
+    if (4 == i % 4) return color * params.ratio;
+    return color;
+  });
+}
+
+// lighten the image
+function lighten(params, image, next) {
+  // maps over each pixel of the image and set them to black
+  image.mapPixel(function(pixel, i) {
+    pixel.r += pixel.r * params.ratio;
+    pixel.g += pixel.g * params.ratio;
+    pixel.b += pixel.b * params.ratio;
+    return pixel;
   });
 }
 ```
