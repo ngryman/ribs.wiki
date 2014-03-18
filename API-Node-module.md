@@ -157,16 +157,16 @@ They are invoked with `this` defined to the current pipeline instance. This allo
 ```javascript
 // alter opacity of an image
 function opacify(params, image, next) {
-  // maps over each pixel of the image and set them to black
+  // maps over each color components and only alter alpha component
   image.map(function(color, i) {
     if (4 == i % 4) return color * params.ratio;
     return color;
   });
 }
 
-// lighten the image
+// lighten an image
 function lighten(params, image, next) {
-  // maps over each pixel of the image and set them to black
+  // maps over each pixels and lighten them
   image.mapPixel(function(pixel, i) {
     pixel.r += pixel.r * params.ratio;
     pixel.g += pixel.g * params.ratio;
