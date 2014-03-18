@@ -89,22 +89,24 @@ So for example, `100x50-10` will give `40`, no matter what the original size of 
 
 #### `resize`
 
-It *shrinks* an image to the given size. Following [Sencha.io Src] principles, it always preserves aspect ratio and do not upscale by default (this can be modified with [hooks](#hooks)).
+It *shrinks* an image to the given size. It always preserves aspect ratio and do not upscale by default (this can be modified with [hooks](#hooks)).
 
 ##### Arguments
 
- - `width`: Width of the image after shrink. By default this is equal to the source `width` of the image. If `height` is omitted, source aspect ratio is used to deduct `height`.
- - `height`: Height of the image after shrink. By default this is equal to the source `height` of the image. If `width` is omitted, source aspect ratio is used to deduct `width`.
+ - `width`: Width of the image after resize. By default this is equal to the source `width` of the image. If `height` is omitted, source aspect ratio is used to deduct `height`.
+ - `height`: Height of the image aftèr resize. By default this is equal to the source `height` of the image. If `width` is omitted, source aspect ratio is used to deduct `width`.
 
-##### Example
+##### Examples
 
 ```javascript
 ribs('in.png', 'out.png').resize({ width: 'x50' });
+ribs('in.png', 'out.png').resize({ height: 100 });
+ribs('in.png', 'out.png').resize({ width: '100', height: -10 });
 ```
 
 ##### Hooks
 
-Provides a **constraints hook**. By default it ensures aspect ratio is preserved and prevents upscale. The signature is `hook(dstWidth, dstHeight, srcWidth, srcHeight)` and can be registered with `ribs.hook('resize', 'constraints', hook)`.
+`resize` comes with a default **constraints hook**. It ensures aspect ratio is preserved and prevents upscale. The signature is `hook(dstWidth, dstHeight, srcWidth, srcHeight)` and can be registered with `ribs.hook('resize', 'constraints', hook)`. See #hooks.
 
 [Sencha.io Src]: http://www.sencha.com/learn/how-to-use-src-sencha-io
 
@@ -127,7 +129,7 @@ ribs('in.png', 'out.png').crop({ width: 'x50', height: 'x30' });
 
 ##### Hooks
 
-Provides a **constraints hook**. By default it centers the area around a given point and ensures this area is contained in the image. The signature is `hook(width, height, x, y, srcWidth, srcHeight` and can be registered with `ribs.hook('crop', 'constraints', hook)`.
+`crop` comes width a default **constraints hook**. It centers the area around a given point and ensures this area is contained in the image. The signature is `hook(width, height, x, y, srcWidth, srcHeight` and can be registered with `ribs.hook('crop', 'constraints', hook)`.
 
 ### Custom operations
 
