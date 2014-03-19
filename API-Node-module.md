@@ -286,7 +286,7 @@ p.on('operation:after', function(name, finalParams) {
 
 `Image` is the most important object of **ribs**. It holds image's metadata and pixels data. Every operation manipulates an `Image` and passes it to the next operation in the queue. Only the `open` operation creates a new instance of `Image`, other operation just reference it. In other words, it's always the same instance that is manipulated.
 
-It is a native object, acting as a low level front-end for native operation. Every bundled operation is implemented natively and exposed throw an `Image` method.
+It is a native object, acting as a low level front-end for native operation. Every bundled operation is implemented natively and exposed through an `Image` method.
 
 So basically if you want to process images your way without `ribs` and `Pipeline` flavors, you can:
 
