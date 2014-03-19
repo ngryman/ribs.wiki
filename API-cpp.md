@@ -1,4 +1,4 @@
-Under the hood, **ribs** implement some of its stuff in `c++`.
+Under the hood, **ribs** implements some of its stuff in `c++`.
 The choice was made for 2 main reasons:
 
  - `node` does not offer image `io` by default, so we need to wrap native libraries for that.
