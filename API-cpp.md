@@ -24,7 +24,9 @@ It also exposes native operations via its methods.
 
 ### `Operation`
 
-All operations inherit from the `Operation` abstract class. It offer a basic asynchronous execution facility using `libuv`. It can be seen as a sort of specialized thread for image.
+All operations inherit from the `Operation` abstract class. It offer a basic asynchronous execution facility using `libuv`. It can be seen as a sort of specialized thread for image processing.
+
+In the context of a server, processing images asynchronously is useful because it does not block 1 thread per request and allows more concurrency.
 
 Operations must implement 4 steps:
 
