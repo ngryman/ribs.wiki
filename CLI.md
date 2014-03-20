@@ -12,10 +12,12 @@ Note that `--production` makes sure you only fetch mandatory dependencies, not d
 
 You now have a `ribs` command available:
 ```bash
-ribs source [destination] [options]
+ribs [options] [source] [destination]
 ```
 
 ### Options
+
+Operations options takes a comma separated list of arguments. They must be specified in a given order. So if you want to omit some of them, just leave them empty (i.e. `100,,5`).
 
 ##### `-r`, `--resize[=width[,height]]`
 
@@ -26,8 +28,9 @@ See [resize operation] for more informations.
 
 ##### `-c`, `--crop[=width[,height[,x[,y[,gravity=<set>[,anchor=<set>]]]]]]`
 
-Where `<set>={tl,t,tr,r,br,b,bl,l,t,c}`.<br>
-Crops the image to the given size.<br>
+Where `<set>={tl,t,tr,r,br,b,bl,l,t,c}`.
+
+Crops the image to the given size.
 See [crop operation] for more informations.
 
 [crop operation]: https://github.com/ngryman/ribs/wiki/API-Node-module#crop
@@ -53,4 +56,9 @@ ribs lena.bmp --resize 100,100 | wc --bytes
 Downloads a *Gravatar*, resize it and save it to `minime.jpg`.
 ```bash
 curl --silent http://www.gravatar.com/avatar/2e1c2b5e153872e9fb021a6e4e376ead.png | ribs minime.jpg --resize 16,16
+```
+
+A combination of the 2 previous examples:
+```bash
+curl --silent http://www.gravatar.com/avatar/2e1c2b5e153872e9fb021a6e4e376ead.png | ribs --resize 16,16 | wc --bytes
 ```
