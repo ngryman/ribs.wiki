@@ -12,12 +12,13 @@ Note that `--production` makes sure you only fetch mandatory dependencies, not d
 
 You now have a `ribs` command available:
 ```bash
-ribs [options] [source] [destination]
+ribs [source] [destination] [options]
+ribs [options] -- [source] [destination]
 ```
 
 ### Options
 
-Operations options takes a comma separated list of arguments. They must be specified in a given order. So if you want to omit some of them, just leave them empty (i.e. `100,,5`).
+Operations options take a comma separated list of arguments. Those arguments must be specified in a given order. So if you want to omit some of them, just leave them empty (i.e. `100,,5`).
 
 ##### `-r`, `--resize[=width[,height]]`
 
@@ -39,6 +40,10 @@ See [crop operation] for more informations.
 
 Verbose mode, logs are more detailed.
 
+##### `-s`, `--silent`
+
+Silent mode, no more logs.
+
 ### Pipes
 
 `ribs` support both `stdin` and/or `stdout` pipes.
@@ -48,12 +53,12 @@ When piping `stdin`, you can omit the `source` argument.
 
 #### Examples
 
-Print the number of bytes of the produced image:
+Prints the number of bytes of the produced image:
 ```bash
 ribs lena.bmp --resize 100,100 | wc --bytes
 ```
 
-Downloads a *Gravatar*, resize it and save it to `minime.jpg`.
+Downloads a *Gravatar*, resizes it and saves it to `minime.jpg`.
 ```bash
 curl --silent http://www.gravatar.com/avatar/2e1c2b5e153872e9fb021a6e4e376ead.png | ribs minime.jpg --resize 16,16
 ```
