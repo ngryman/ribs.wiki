@@ -51,6 +51,8 @@ Silent mode, no more logs.
 When piping `stdout`, you can omit the `destination` argument.
 When piping `stdin`, you can omit the `source` argument.
 
+Not that when you pipe `stdout`, `ribs` will be `silent`.
+
 #### Examples
 
 Prints the number of bytes of the produced image:
