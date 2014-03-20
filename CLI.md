@@ -35,3 +35,22 @@ See [crop operation] for more informations.
 ##### `-v`, `--verbose`
 
 Verbose mode, logs are more detailed.
+
+### Pipes
+
+`ribs` support both `stdin` and/or `stdout` pipes.
+
+When piping `stdout`, you can omit the `destination` argument.
+When piping `stdin`, you can omit the `source` argument.
+
+#### Examples
+
+Print the number of bytes of the produced image:
+```bash
+ribs lena.bmp --resize 100,100 | wc --bytes
+```
+
+Downloads a *Gravatar*, resize it and save it to `minime.jpg`.
+```bash
+curl --silent http://www.gravatar.com/avatar/2e1c2b5e153872e9fb021a6e4e376ead.png | ribs minime.jpg --resize 16,16
+```
