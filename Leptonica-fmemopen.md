@@ -1,1 +1,0 @@
-https://code.google.com/p/leptonica/issues/detail?id=77#makechanges
