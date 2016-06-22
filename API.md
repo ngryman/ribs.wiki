@@ -19,7 +19,7 @@ ribs.src('s3://example/*.png')
 ribs.dest('~')
 ribs.dest('file://~')
 ribs.dest('http://example.org')
-ribs.src('s3://example')
+ribs.dest('s3://example')
 ```
 
 ## ribs.protocol(protocol, src, dest)
