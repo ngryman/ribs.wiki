@@ -1,3 +1,5 @@
+This is a composition of all *ribs* legacy wiki pages, **RIP** 💀.
+
 # API cpp
 
 Under the hood, **ribs** implements some of its stuff in `c++`.
